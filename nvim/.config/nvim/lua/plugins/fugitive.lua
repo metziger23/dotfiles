@@ -3,10 +3,11 @@ return {
 	"tpope/vim-fugitive",
 	-- enabled = false,
 	config = function()
+		vim.api.nvim_create_user_command("Gstashes", "Gclog -g stash", { desc = "Git show stashes in quickfix" })
 		-- Optional: Add your keymaps here
 		-- vim.keymap.set("n", "<M-g>", "<cmd>Git<CR>", { desc = "Git status" })
-    vim.keymap.set("n", "g<CR>", "<cmd>tab Git<CR>", { desc = "Git" })
-    vim.keymap.set("n", "g<BS>z", "<cmd>Gclog -g stash<CR>", { desc = "Git show stashes in quickfix" })
+		vim.keymap.set("n", "g<CR>", "<cmd>tab Git<CR>", { desc = "Git" })
+		vim.keymap.set("n", "g<BS>z", "<cmd>Gstashes<CR>", { desc = "Git show stashes in quickfix" })
 		-- ... other keymaps
 
 		vim.api.nvim_create_autocmd("FileType", {
