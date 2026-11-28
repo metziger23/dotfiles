@@ -1,6 +1,7 @@
 return {
 	{
-		"dmtrKovalenko/fff.nvim",
+		"metziger23/fff",
+		branch = "metziger23",
 		build = function()
 			require("fff.download").download_or_build_binary()
 		end,

@@ -51,7 +51,8 @@ local function fullscreen_current_float()
 end
 
 return {
-	"dmtrKovalenko/fff.nvim",
+	"metziger23/fff",
+	branch = "metziger23",
 	enabled = true,
 	build = function()
 		-- downloads a prebuilt binary or falls back to cargo build
@@ -73,6 +74,14 @@ return {
 	-- for nixos:
 	-- build = "nix run .#release",
 	opts = {
+		mappings = {
+			i = {
+				["<C-c>"] = function()
+					vim.api.nvim_input("<Esc>")
+					vim.api.nvim_input("<Esc>")
+				end,
+			},
+		},
 		prompt_vim_mode = true,
 		-- debug = {
 		-- 	enabled = true,
@@ -89,46 +98,57 @@ return {
 			path_shorten_strategy = "middle_number", -- 'middle_number' | 'middle' | 'end'
 			anchor = "center",
 		},
+		keymaps = {
+			toggle_grep_refine = "<M-g>",
+			-- NOTE: free <C-u> to make clear_query work
+			preview_scroll_up = { "<C-b>", "<PageUp>" },
+			preview_scroll_down = { "<C-f>", "<PageDown>" },
+		},
+		grep = {
+			modes = { "regex", "fuzzy", "plain", "definition_only" },
+		},
 	},
 	lazy = false, -- the plugin lazy-initialises itself
 	keys = {
 		{
-			"<leader><leader>",
+			"<BS><tab>",
 			function()
 				setup_words()
 				require("fff").find_files()
 			end,
 			desc = "FFFind files",
 		},
-		-- {
-		-- 	"<BS><tab>",
-		-- 	function()
-		-- 		setup_words()
-		-- 		require("fff").find_files()
-		-- 	end,
-		-- 	desc = "FFFind files",
-		-- },
+		{
+			"<BS>f",
+			function()
+				setup_words()
+				require("fff").find_files()
+			end,
+			desc = "FFFind files",
+		},
+		{
+			"<BS><leader>",
+			function()
+				setup_words()
+				require("fff").live_grep({ grep_modes = { "regex", "fuzzy", "plain" } })
+			end,
+			desc = "LiFFFe grep",
+		},
 		-- {
 		-- 	"<BS><leader>",
 		-- 	function()
-		-- 		require("fff").live_grep({ grep_modes = { "regex", "fuzzy", "plain" } })
+		-- 		require("fff").live_grep({ grep = { modes = { "regex", "fuzzy", "plain" } } })
 		-- 	end,
-		-- 	desc = "LiFFFe grep",
+		-- 	desc = "Live fffuzy grep",
 		-- },
-		-- -- {
-		-- -- 	"<BS><leader>",
-		-- -- 	function()
-		-- -- 		require("fff").live_grep({ grep = { modes = { "regex", "fuzzy", "plain" } } })
-		-- -- 	end,
-		-- -- 	desc = "Live fffuzy grep",
-		-- -- },
-		-- {
-		-- 	"<BS>w",
-		-- 	function()
-		-- 		require("fff").live_grep_under_cursor()
-		-- 	end,
-		-- 	desc = "Search current word",
-		-- 	mode = { "n", "x" },
-		-- },
+		{
+			"<BS>w",
+			function()
+				setup_words()
+				require("fff").live_grep_under_cursor()
+			end,
+			desc = "Search current word",
+			mode = { "n", "x" },
+		},
 	},
 }
