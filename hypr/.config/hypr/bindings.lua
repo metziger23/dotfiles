@@ -121,15 +121,49 @@ hl.bind("Super_R + Control_L + O", hl.dsp.window.swap({ direction = "right" }))
 -- Workspace switching ------
 ----------------------------
 
+-- Workspace key → workspace ID
+local workspaces = {
+    Q = "6",
+    W = "7",
+    F = "8",
+    P = "9",
+    B = "10",
+    A = "1",
+    R = "2",
+    S = "3",
+    T = "4",
+    G = "5",
+
+    Z = "16",
+    X = "17",
+    C = "18",
+    D = "19",
+    V = "20",
+
+    J = "11",
+    L = "12",
+    U = "13",
+    Y = "14",
+    M = "15",
+
+    K = "21",
+    H = "22",
+}
+
 -- Switch to workspace with Super_R + letter
-local ws_keys = { "Q", "W", "F", "P", "B", "A", "R", "S", "T", "G", "Z", "X", "C", "D", "V", "J", "L", "U", "Y", "M", "K", "H" }
-for _, key in ipairs(ws_keys) do
-    hl.bind("Super_R + " .. key, hl.dsp.focus({ workspace = "name:" .. key }),
-        { description = "Switch to workspace " .. key })
+for key, workspace in pairs(workspaces) do
+    hl.bind(
+        "Super_R + " .. key,
+        hl.dsp.focus({ workspace = workspace }),
+        { description = "Switch to workspace " .. key }
+    )
 end
 
--- Move window to workspace with Super_R + Control + letter
-for _, key in ipairs(ws_keys) do
-    hl.bind("Super_R + Control_L + " .. key, hl.dsp.window.move({ workspace = "name:" .. key }),
-        { description = "Move window to workspace " .. key })
+-- Move window to workspace with Super_R + Control_L + letter
+for key, workspace in pairs(workspaces) do
+    hl.bind(
+        "Super_R + Control_L + " .. key,
+        hl.dsp.window.move({ workspace = workspace }),
+        { description = "Move window to workspace " .. key }
+    )
 end

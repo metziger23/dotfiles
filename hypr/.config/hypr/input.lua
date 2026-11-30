@@ -46,19 +46,8 @@ hl.device({
 })
 
 -- Enable touchpad gestures for changing workspaces
--- https://wiki.hyprland.org/configuring/core/gestures/
 hl.gesture({
-    fingers   = 3,
-    direction = "left",
-    action    = function()
-        hl.dispatch(hl.dsp.exec_cmd("~/.config/hypr/scripts/switch-workspace-by-gesture.sh left"))
-    end,
-})
-
-hl.gesture({
-    fingers   = 3,
-    direction = "right",
-    action    = function()
-        hl.dispatch(hl.dsp.exec_cmd("~/.config/hypr/scripts/switch-workspace-by-gesture.sh right"))
-    end,
+  fingers = 3,
+  direction = "horizontal",
+  action = "workspace"
 })

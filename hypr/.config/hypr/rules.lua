@@ -16,26 +16,26 @@ hl.window_rule({
 hl.window_rule({
     name      = "2gis",
     match     = { class = "2GIS" },
-    workspace = "name:D silent",
+    workspace = "19 silent",
 })
 
 hl.window_rule({
     name      = "v4android",
     match     = { class = "v4android" },
-    workspace = "name:D silent",
+    workspace = "19 silent",
 })
 
 hl.window_rule({
     name      = "org-qt-project-qml",
     match     = { class = "org.qt-project.qml" },
-    workspace = "name:D silent",
+    workspace = "19 silent",
     float     = true,
 })
 
 hl.window_rule({
     name      = "appQmlAppTemplate",
     match     = { class = "appQmlAppTemplate" },
-    workspace = "name:D silent",
+    workspace = "19 silent",
     float     = true,
 })
 
@@ -43,28 +43,28 @@ hl.window_rule({
 hl.window_rule({
     name      = "mattermost",
     match     = { class = "Mattermost.Desktop" },
-    workspace = "name:R silent",
+    workspace = "2 silent",
 })
 
 -- Helium → workspace S (silent)
 hl.window_rule({
     name      = "helium",
     match     = { class = "helium" },
-    workspace = "name:S silent",
+    workspace = "3 silent",
 })
 
 -- ktalk → workspace G (silent)
 hl.window_rule({
     name      = "ktalk",
     match     = { class = "ktalk" },
-    workspace = "name:G silent",
+    workspace = "5 silent",
 })
 
 -- FortiClient → workspace F (silent)
 hl.window_rule({
     name      = "forticlient",
     match     = { class = "FortiClient" },
-    workspace = "name:F silent",
+    workspace = "8 silent",
 })
 
 -- Ignore maximize requests from all apps
