@@ -87,3 +87,14 @@ hl.window_rule({
     },
     no_focus = true,
 })
+
+hl.window_rule({
+  name = "Bitwarden Chrome extension",
+  match = {
+    class = ".*nngceckbapebfimnlniiiahkandclblb.*",
+  },
+  no_screen_share = true,
+  float = true,
+  center = true,
+  monitor = "1",
+})
