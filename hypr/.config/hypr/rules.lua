@@ -42,7 +42,7 @@ hl.window_rule({
 -- Mattermost → workspace R (silent)
 hl.window_rule({
     name      = "mattermost",
-    match     = { class = "Mattermost.Desktop" },
+    match     = { class = "com.Mattermost.Desktop" },
     workspace = "2 silent",
 })
 

@@ -13,7 +13,7 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("dunst")
 
 	hl.exec_cmd("telegram-desktop", { workspace = "1 silent" })
-	hl.exec_cmd("mattermost-desktop", { workspace = "2 silent" })
+	hl.exec_cmd("com.Mattermost.Desktop", { workspace = "2 silent" })
 	-- hl.exec_cmd("gtk-launch zen.desktop", { workspace = "3 silent" })
 	hl.exec_cmd("gtk-launch helium.desktop", { workspace = "3 silent" })
 	hl.exec_cmd("kitty", { workspace = "4 silent" })
