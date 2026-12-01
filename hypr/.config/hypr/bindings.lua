@@ -31,7 +31,6 @@ end)
 ----------------------------
 
 hl.bind("Super_L + p", hl.dsp.exec_cmd("~/.config/hypr/scripts/change-default-audio-sink-rofi.sh"))
-hl.bind("Super_L + v", hl.dsp.exec_cmd("~/.config/hypr/scripts/toggle-openfortivpn.sh"))
 hl.bind("Super_L + q", hl.dsp.exec_cmd("rofi -show power-menu -modi power-menu:" .. powermenu))
 
 hl.bind("SUPER + Return", hl.dsp.exec_cmd(terminal))
