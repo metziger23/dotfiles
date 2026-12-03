@@ -73,3 +73,28 @@ vim.keymap.set("n", "<leader>qn",
 
 vim.keymap.set("n", "<leader>e", "<cmd>e<CR>", { desc = "Reload buffer" })
 vim.keymap.set("n", "<leader>E", "<cmd>e!<CR>", { desc = "Force reload buffer"})
+
+-- Go back to the start of a search for the current word
+
+-- All the ways to start a search, with a description
+local mark_search_keys = {
+	["/"] = "Search forward",
+	["?"] = "Search backward",
+	["*"] = "Search current word (forward)",
+	["#"] = "Search current word (backward)",
+	["£"] = "Search current word (backward)",
+	["g*"] = "Search current word (forward, not whole word)",
+	["g#"] = "Search current word (backward, not whole word)",
+	["g£"] = "Search current word (backward, not whole word)",
+}
+
+-- Before starting the search, set a mark `s`
+for key, desc in pairs(mark_search_keys) do
+	vim.keymap.set("n", key, "ms" .. key, { desc = desc })
+end
+
+    -- Clear search highlight when jumping back to beginning
+vim.keymap.set("n", "`s", function()
+	vim.cmd("normal! `s")
+	vim.cmd.nohlsearch()
+end)
