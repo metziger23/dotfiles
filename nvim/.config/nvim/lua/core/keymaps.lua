@@ -12,6 +12,35 @@ vim.keymap.set("n", "<C-w><S-Down>", "<C-w><S-j>", { desc = "Rotate current wind
 vim.keymap.set("n", "<C-w><S-Up>", "<C-w><S-k>", { desc = "Rotate current window up" })
 vim.keymap.set("n", "<C-w><S-Right>", "<C-w><S-l>", { desc = "Rotate current window right" })
 
+-- Window navigation (replaces smart-splits.nvim)
+-- Kitty handles ctrl+shift+arrows at the OS level (neighboring_window)
+-- These keymaps handle navigation within nvim splits
+vim.keymap.set("n", "<C-S-Left>", "<C-w>h", { desc = "Move to left window" })
+vim.keymap.set("n", "<C-S-Down>", "<C-w>j", { desc = "Move to window below" })
+vim.keymap.set("n", "<C-S-Up>", "<C-w>k", { desc = "Move to window above" })
+vim.keymap.set("n", "<C-S-Right>", "<C-w>l", { desc = "Move to right window" })
+
+-- Window resizing (replaces smart-splits.nvim)
+-- <C-w>< and <C-w>> are relative to the current window, so we need
+-- to pick the right command based on which side the current window is on.
+-- "Resize left" = move the vertical boundary left, etc.
+vim.keymap.set("n", "<M-C-Left>", function()
+	local at_left = vim.fn.winnr("1h") == vim.fn.winnr()
+	vim.cmd("wincmd " .. (at_left and "<" or ">"))
+end, { desc = "Resize left" })
+vim.keymap.set("n", "<M-C-Right>", function()
+	local at_left = vim.fn.winnr("1h") == vim.fn.winnr()
+	vim.cmd("wincmd " .. (at_left and ">" or "<"))
+end, { desc = "Resize right" })
+vim.keymap.set("n", "<M-C-Up>", function()
+	local at_top = vim.fn.winnr("1k") == vim.fn.winnr()
+	vim.cmd("wincmd " .. (at_top and "-" or "+"))
+end, { desc = "Resize up" })
+vim.keymap.set("n", "<M-C-Down>", function()
+	local at_top = vim.fn.winnr("1k") == vim.fn.winnr()
+	vim.cmd("wincmd " .. (at_top and "+" or "-"))
+end, { desc = "Resize down" })
+
 vim.keymap.set("n", "<leader>o", "<C-w>o", { desc = "Close other windows" })
 
 vim.keymap.set("n", "<M-s>", "<cmd>w<CR>", { desc = "Save current buffer" })
