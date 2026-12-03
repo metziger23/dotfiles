@@ -185,6 +185,14 @@ ShellRoot {
                 root.updateLayout();
             } else if (event.name === "submap") {
                 root.updateSubmap(event.data);
+            } else if (event.name === "focusedmonv2") {
+                // HACK:
+                // Hyprland's focusedmon event sends addressableName instead of
+                // displayName, so Quickshell can't match numbered workspaces with
+                // display names (e.g. address "1" vs name "A"). refreshMonitors
+                // fetches j/monitors which includes both address and name, fixing
+                // the active workspace resolution.
+                Hyprland.refreshMonitors();
             }
         }
     }
