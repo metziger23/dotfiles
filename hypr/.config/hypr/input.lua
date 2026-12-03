@@ -51,3 +51,19 @@ hl.gesture({
   direction = "horizontal",
   action = "workspace"
 })
+
+hl.gesture({
+	fingers = 3,
+	direction = "up",
+	action = function()
+		hl.dispatch(hl.dsp.send_shortcut({ mods = "CTRL", key = "Tab", window = "activewindow" }))
+	end,
+})
+
+hl.gesture({
+	fingers = 3,
+	direction = "down",
+	action = function()
+		hl.dispatch(hl.dsp.send_shortcut({ mods = "CTRL|SHIFT", key = "Tab", window = "activewindow" }))
+	end,
+})
