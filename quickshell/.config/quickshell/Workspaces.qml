@@ -28,8 +28,13 @@ Row {
                 if (leftIndex !== -1 && rightIndex !== -1) {
                     return leftIndex < rightIndex;
                 }
-
-                return true;
+                if (leftIndex !== -1) {
+                    return true;
+                }
+                if (rightIndex !== -1) {
+                    return false;
+                }
+                return left.modelData.id < right.modelData.id;
             }
 
             model: Hyprland.workspaces
@@ -72,7 +77,7 @@ Row {
                     cursorShape: Qt.PointingHandCursor
                     hoverEnabled: true
                     onClicked: {
-                        Hyprland.dispatch(`workspace ${modelData.name}`);
+                        Hyprland.dispatch(`hl.dsp.focus({ workspace = "${modelData.address}" })`);
                     }
                 }
             }
