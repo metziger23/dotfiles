@@ -3,6 +3,11 @@ return {
 	config = function()
 		require("opencode").setup({
 			keymap_prefix = "<leader>i",
+			ui = {
+				input = {
+					text = { wrap = true },
+				},
+			},
 		})
 
 		-- Toggle Opencode in a dedicated Neovim tab.
