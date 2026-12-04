@@ -203,7 +203,7 @@ return {
 				"--compile-commands-dir=.",
 				"--query-driver=/usr/bin/clang++,/usr/bin/clang,/usr/bin/g++,/usr/bin/gcc,/usr/bin/*-g++,/usr/bin/*-gcc",
 			},
-			root_dir = "compile_commands.json",
+			root_markers = { "compile_commands.json" },
 			init_options = {
 				usePlaceholders = true,
 				completeUnimported = true,
