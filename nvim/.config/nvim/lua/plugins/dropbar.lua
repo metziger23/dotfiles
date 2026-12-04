@@ -50,6 +50,25 @@ return {
 				local sources = require("dropbar.sources")
 				return { sources.path }
 			end,
+			update_events = {
+				win = {
+					"CursorMoved",
+					"WinEnter",
+					"WinResized",
+					{
+						event = "OptionSet",
+						pattern = "modified",
+					},
+				},
+				global = {
+					"DirChanged",
+					"VimResized",
+					{
+						event = "OptionSet",
+						pattern = "modified",
+					},
+				},
+			},
 		},
 		menu = {
 			win_configs = {
@@ -62,23 +81,5 @@ return {
 		vim.keymap.set("n", "<Leader>;", dropbar_api.pick, { desc = "Pick symbols in winbar" })
 		vim.keymap.set("n", "[;", dropbar_api.goto_context_start, { desc = "Go to start of current context" })
 		vim.keymap.set("n", "];", dropbar_api.select_next_context, { desc = "Select next context" })
-
-		vim.api.nvim_create_autocmd("BufWritePost", {
-			group = vim.api.nvim_create_augroup("DropbarOnSave", { clear = true }),
-			pattern = "*",
-			callback = function(ev)
-				local ok_utils, utils = pcall(require, "dropbar.utils")
-				if not ok_utils or not utils or not utils.bar then
-					return
-				end
-
-				local bars = utils.bar.get({ buf = ev.buf })
-				for _, bar in pairs(bars) do
-					vim.schedule(function()
-						bar:update()
-					end)
-				end
-			end,
-		})
 	end,
 }
