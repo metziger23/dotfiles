@@ -43,6 +43,32 @@ end, { desc = "Resize down" })
 
 vim.keymap.set("n", "<leader>o", "<C-w>o", { desc = "Close other windows" })
 
+-- Close other windows in the same vertical column (same screen position)
+vim.keymap.set("n", "<BS>v", function()
+	local cur_win = vim.api.nvim_get_current_win()
+	local cur_left = vim.api.nvim_win_get_position(cur_win)[2]
+	local cur_right = cur_left + vim.api.nvim_win_get_width(cur_win)
+
+	-- Collect first: closing a window shifts the positions of the others
+	local to_close = {}
+	for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+		if win ~= cur_win and vim.api.nvim_win_is_valid(win) then
+			local left = vim.api.nvim_win_get_position(win)[2]
+			local right = left + vim.api.nvim_win_get_width(win)
+			-- Compare column spans, not just left edges: a window can start
+			-- further left while still covering the current column (e.g. the
+			-- full-width quickfix window opened below two vertical splits).
+			if left < cur_right and cur_left < right then
+				table.insert(to_close, win)
+			end
+		end
+	end
+
+	for _, win in ipairs(to_close) do
+		vim.api.nvim_win_close(win, false)
+	end
+end, { desc = "Close other vertical windows" })
+
 vim.keymap.set("n", "<M-s>", "<cmd>w<CR>", { desc = "Save current buffer" })
 vim.keymap.set("n", "<M-C-s>", "<cmd>wa<CR>", { desc = "Save all buffers" })
 vim.keymap.set("n", "<M-e>", "<cmd>q<CR>", { desc = "Exit current buffer" })
