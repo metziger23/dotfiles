@@ -21,5 +21,13 @@ return {
 			"<cmd>AutoSession restore<CR>",
 			desc = "Load session",
 		},
+		{
+			"<leader>qn",
+			function()
+				require("auto-session").save_session()
+				vim.cmd("restart! AutoSession restore")
+			end,
+			desc = "Restart neovim",
+		},
 	},
 }
