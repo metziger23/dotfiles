@@ -67,7 +67,8 @@ return {
 			content = {
 				-- Content for active window
 				active = function()
-					local mode, mode_hl = MiniStatusline.section_mode({ trunc_width = 120 })
+          -- NOTE: make mode name always truncated
+					local mode, mode_hl = MiniStatusline.section_mode({ trunc_width = math.huge })
 					local git = MiniStatusline.section_git({ trunc_width = 40 })
 					local diff = MiniStatusline.section_diff({ trunc_width = 75 })
 					local diagnostics = MiniStatusline.section_diagnostics({ trunc_width = 75 })
