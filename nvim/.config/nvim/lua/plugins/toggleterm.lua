@@ -96,6 +96,7 @@ local lazygit_cmd = "lazygit -ucf " .. lazygit_config_path
 local lazygit_opts = {
 	cmd = lazygit_cmd,
 	dir = "git_dir",
+	auto_scroll = false, -- lazygit handles its own scrolling
 }
 
 return {
