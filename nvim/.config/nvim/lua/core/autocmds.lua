@@ -6,7 +6,9 @@ vim.api.nvim_create_autocmd({ "BufWinEnter" }, {
 
 vim.api.nvim_create_autocmd({ "VimResized" }, {
 	callback = function()
-		vim.cmd("tabdo wincmd =")
+    -- NOTE: if vim.cmd("tabdo wincmd =") is used
+    -- then last tab gets open on terminal resize
+		vim.cmd("wincmd =")
 	end,
 })
 
