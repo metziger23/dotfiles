@@ -1,7 +1,7 @@
 -- Autostart
 -- https://wiki.hypr.land/configuring/core/autostart/
 
-local ttyper = "kitty --class=kitty_ttyper --override font_size=32 -- ttyper --words 25 -l cpp"
+local ttyper = "kitty --class=kitty_ttyper --override font_size=32 -- ttyper --words 25 -l english1000"
 
 hl.on("hyprland.start", function()
 	hl.exec_cmd("systemctl --user start hyprpolkitagent")
