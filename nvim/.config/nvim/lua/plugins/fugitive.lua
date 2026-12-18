@@ -4,6 +4,11 @@ return {
 	-- enabled = false,
 	config = function()
 		vim.api.nvim_create_user_command("Gstashes", "Gclog -g stash", { desc = "Git show stashes in quickfix" })
+		vim.api.nvim_create_user_command(
+			"GsubmodulesUpdate",
+			"Git submodule update --init --recursive --checkout --progress",
+			{ desc = "Git update submodules recursively" }
+		)
 		-- Optional: Add your keymaps here
 		-- vim.keymap.set("n", "<M-g>", "<cmd>Git<CR>", { desc = "Git status" })
 		vim.keymap.set("n", "g<CR>", "<cmd>tab Git<CR>", { desc = "Git" })
