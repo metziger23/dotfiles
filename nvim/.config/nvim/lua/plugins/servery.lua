@@ -47,6 +47,47 @@ return {
 			},
 		})
 
+		-- SvNewer / SvOlder: cycle through active sessions by uptime.
+		-- `server.starttime` is the session's start time (newer = larger).
+		local function switch_by_age(toward_newer)
+			local servery = require("servery")
+			local sessions = servery.list_sessions("active")
+			-- Keep only sessions with a known starttime, sorted oldest -> newest
+			local active = {}
+			for _, s in ipairs(sessions) do
+				if s.server and s.server.starttime then
+					table.insert(active, s)
+				end
+			end
+			if #active < 2 then
+				vim.notify("Not enough active sessions to cycle", vim.log.levels.WARN)
+				return
+			end
+			table.sort(active, function(a, b)
+				return a.server.starttime < b.server.starttime
+			end)
+			local cur_idx
+			for i, s in ipairs(active) do
+				if vim.fs.normalize(s.server.socket) == vim.fs.normalize(vim.v.servername) then
+					cur_idx = i
+					break
+				end
+			end
+			if not cur_idx then
+				vim.notify("Current session not found among active sessions", vim.log.levels.WARN)
+				return
+			end
+			local next_idx = ((cur_idx - 1 + (toward_newer and 1 or -1)) % #active) + 1
+			servery_utils.switch_to(active[next_idx].server.socket)
+		end
+
+		vim.api.nvim_create_user_command("SvNewer", function()
+			switch_by_age(true)
+		end, {})
+		vim.api.nvim_create_user_command("SvOlder", function()
+			switch_by_age(false)
+		end, {})
+
 		-- SvAlt: switch to the last session (toggle, like <C-^> for files)
 		vim.api.nvim_create_user_command("SvAlt", function()
 			local f = io.open(last_session_file, "r")
@@ -70,5 +111,7 @@ return {
 		local all_modes = { "n", "i", "v", "x", "s", "o", "c", "t" }
 		vim.keymap.set(all_modes, "<C-S-S>", "<cmd>Sv<cr>", { desc = "Switch nvim sessions" })
 		vim.keymap.set(all_modes, "<C-S-P>", "<cmd>SvAlt<cr>", { desc = "Go to last session" })
+		vim.keymap.set(all_modes, "<C-S-Up>", "<cmd>SvNewer<cr>", { desc = "Switch to newer session" })
+		vim.keymap.set(all_modes, "<C-S-Down>", "<cmd>SvOlder<cr>", { desc = "Switch to older session" })
 	end,
 }
