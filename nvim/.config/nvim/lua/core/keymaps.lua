@@ -3,22 +3,86 @@ vim.g.maplocalleader = "\\"
 
 vim.keymap.set("t", [[<C-/>]], [[<C-\><C-n>]], { desc = "Escape terminal mode" })
 
-vim.keymap.set("n", "<leader>tn", "<cmd>tabnew<CR>", { desc = "Open new tab" }) -- open new tab
-vim.keymap.set("n", "<leader>tc", "<cmd>tabclose<CR>", { desc = "Close current tab" }) -- close current tab
-vim.keymap.set("n", "<leader>tf", "<cmd>tabnew %<CR>", { desc = "Open current buffer in new tab" }) --  move current buffer to new tab
+local all_modes = { "n", "i", "v", "x", "s", "o", "c", "t" }
+
+vim.keymap.set(all_modes, "<C-S-W>", "<cmd>tabclose<CR>", { desc = "Close current tab" })
+
+vim.keymap.set(all_modes, "<C-S-RETURN>", function()
+	vim.cmd.tabnew()
+	vim.cmd.terminal()
+	vim.cmd.startinsert()
+end, { desc = "Open terminal in new tab" })
+
+vim.keymap.set(all_modes, "<C-S-BS>", "<cmd>tabnew<CR>", { desc = "Open new tab" })
+
+vim.keymap.set(all_modes, "<C-S-SPACE>", "<cmd>tabnew %<CR>", { desc = "Open current buffer in new tab" })
+
+vim.keymap.set(all_modes, "<C-S-Tab>", [[<C-\><C-N><C-Tab>]], {
+	remap = true,
+	desc = "Go to last accessed tabpage",
+})
+
+vim.keymap.set(all_modes, "<C-S-T>", function()
+	vim.cmd.terminal()
+	vim.cmd.startinsert()
+end, { desc = "Open terminal current buffer" })
 
 vim.keymap.set("n", "<C-w><S-Left>", "<C-w><S-h>", { desc = "Rotate current window left" })
 vim.keymap.set("n", "<C-w><S-Down>", "<C-w><S-j>", { desc = "Rotate current window down" })
 vim.keymap.set("n", "<C-w><S-Up>", "<C-w><S-k>", { desc = "Rotate current window up" })
 vim.keymap.set("n", "<C-w><S-Right>", "<C-w><S-l>", { desc = "Rotate current window right" })
 
--- Window navigation (replaces smart-splits.nvim)
--- Kitty handles ctrl+shift+arrows at the OS level (neighboring_window)
--- These keymaps handle navigation within nvim splits
-vim.keymap.set("n", "<C-S-Left>", "<C-w>h", { desc = "Move to left window" })
-vim.keymap.set("n", "<C-S-Down>", "<C-w>j", { desc = "Move to window below" })
-vim.keymap.set("n", "<C-S-Up>", "<C-w>k", { desc = "Move to window above" })
-vim.keymap.set("n", "<C-S-Right>", "<C-w>l", { desc = "Move to right window" })
+local window_modes = { "n", "i", "v", "x", "s", "o" }
+
+local function map_move_to_window(direction, description)
+	vim.keymap.set(window_modes, direction.key, function()
+		vim.cmd.wincmd(direction.value)
+	end, {
+		desc = description,
+	})
+
+	vim.keymap.set("t", direction.key, function()
+		vim.cmd.wincmd(direction.value)
+	end, {
+		desc = description,
+	})
+end
+
+map_move_to_window({ key = "<C-S-N>", value = "h" }, "Move to left window")
+map_move_to_window({ key = "<C-S-E>", value = "j" }, "Move to window below")
+map_move_to_window({ key = "<C-S-I>", value = "k" }, "Move to window above")
+map_move_to_window({ key = "<C-S-O>", value = "l" }, "Move to right window")
+
+local tab_modes = { "n", "i", "v", "x", "s", "o" }
+
+vim.keymap.set(tab_modes, "<C-S-Left>", "<Cmd>tabprevious<CR>", { silent = true, desc = "Go to previous tab" })
+vim.keymap.set(tab_modes, "<C-S-Right>", "<Cmd>tabnext<CR>", { silent = true, desc = "Go to next tab" })
+vim.keymap.set("t", "<C-S-Left>", [[<C-\><C-N><Cmd>tabprevious<CR>]], { silent = true, desc = "Go to previous tab" })
+vim.keymap.set("t", "<C-S-Right>", [[<C-\><C-N><Cmd>tabnext<CR>]], { silent = true, desc = "Go to next tab" })
+
+vim.keymap.set(tab_modes, "<C-S-PageUp>", "<Cmd>tabmove -1<CR>", { silent = true, desc = "Move current tab left" })
+vim.keymap.set(tab_modes, "<C-S-PageDown>", "<Cmd>tabmove +1<CR>", { silent = true, desc = "Move current tab right" })
+vim.keymap.set(tab_modes, "<C-S-Home>", "<Cmd>tabmove -1<CR>", { silent = true, desc = "Move current tab left" })
+vim.keymap.set(tab_modes, "<C-S-End>", "<Cmd>tabmove +1<CR>", { silent = true, desc = "Move current tab right" })
+vim.keymap.set("t", "<C-S-PageUp>", [[<C-\><C-N><Cmd>tabmove -1<CR>]], { silent = true, desc = "Move current tab left" })
+vim.keymap.set("t", "<C-S-PageDown>", [[<C-\><C-N><Cmd>tabmove +1<CR>]], { silent = true, desc = "Move current tab right" })
+vim.keymap.set("t", "<C-S-Home>", [[<C-\><C-N><Cmd>tabmove -1<CR>]], { silent = true, desc = "Move current tab left" })
+vim.keymap.set("t", "<C-S-End>", [[<C-\><C-N><Cmd>tabmove +1<CR>]], { silent = true, desc = "Move current tab right" })
+
+for tab_number = 1, 9 do
+	local lhs = "<C-S-" .. tab_number .. ">"
+	local rhs = "<Cmd>tabnext " .. tab_number .. "<CR>"
+
+	vim.keymap.set(tab_modes, lhs, rhs, {
+		silent = true,
+		desc = "Go to tab " .. tab_number,
+	})
+
+	vim.keymap.set("t", lhs, [[<C-\><C-N>]] .. rhs, {
+		silent = true,
+		desc = "Go to tab " .. tab_number,
+	})
+end
 
 -- Window resizing (replaces smart-splits.nvim)
 -- <C-w>< and <C-w>> are relative to the current window, so we need
@@ -122,7 +186,7 @@ vim.api.nvim_set_keymap("n", "<leader>p", "Put linewise after the cursor", {
 })
 
 vim.keymap.set("n", "<leader>e", "<cmd>e<CR>", { desc = "Reload buffer" })
-vim.keymap.set("n", "<leader>E", "<cmd>e!<CR>", { desc = "Force reload buffer"})
+vim.keymap.set("n", "<leader>E", "<cmd>e!<CR>", { desc = "Force reload buffer" })
 
 -- Go back to the start of a search for the current word
 
@@ -143,8 +207,21 @@ for key, desc in pairs(mark_search_keys) do
 	vim.keymap.set("n", key, "ms" .. key, { desc = desc })
 end
 
-    -- Clear search highlight when jumping back to beginning
+-- Clear search highlight when jumping back to beginning
 vim.keymap.set("n", "`s", function()
 	vim.cmd("normal! `s")
 	vim.cmd.nohlsearch()
 end)
+
+local function ripgrep(search)
+	local result = vim.fn.systemlist("rg --vimgrep " .. search)
+	vim.fn.setqflist({}, "r", {
+		title = "Results",
+		lines = result,
+	})
+	vim.cmd("copen")
+end
+
+vim.api.nvim_create_user_command("Rg", function(args)
+	ripgrep(args.args)
+end, { nargs = 1 })
