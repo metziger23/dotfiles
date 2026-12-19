@@ -17,6 +17,7 @@ vim.opt.rtp:prepend(lazypath)
 local lazy_opts = {
 	ui = {
 		border = "rounded",
+		backdrop = 100, -- disables backdrop window (no double border)
 	},
 	change_detection = {
 		notify = false,
