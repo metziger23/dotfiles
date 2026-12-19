@@ -67,8 +67,8 @@ return {
 			servery_utils.switch_to(last)
 		end, {})
 
-		vim.keymap.set("n", "s<Del>", "<cmd>Sv<cr>", { desc = "Switch nvim sessions" })
-		vim.keymap.set("n", "ZV", "<cmd>SvAlt<cr>", { desc = "Go to last session" })
-		vim.keymap.set("n", "s<BS>", "<cmd>SvAlt<cr>", { desc = "Go to last session" })
+		local all_modes = { "n", "i", "v", "x", "s", "o", "c", "t" }
+		vim.keymap.set(all_modes, "<C-S-S>", "<cmd>Sv<cr>", { desc = "Switch nvim sessions" })
+		vim.keymap.set(all_modes, "<C-S-P>", "<cmd>SvAlt<cr>", { desc = "Go to last session" })
 	end,
 }
