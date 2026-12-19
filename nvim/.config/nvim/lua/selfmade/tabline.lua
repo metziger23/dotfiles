@@ -48,7 +48,11 @@ function M.render()
 		local bufnr = vim.api.nvim_win_get_buf(win)
 
 		local name = vim.api.nvim_buf_get_name(bufnr)
-		local label = name ~= "" and vim.fn.fnamemodify(name, ":t") or "[No Name]"
+		local label = name ~= "" and vim.fn.fnamemodify(name, ":t") or ""
+		if label == "" then
+			local ft = vim.bo[bufnr].filetype
+			label = ft ~= "" and ft or "[No Name]"
+		end
 
 		-- modified indicator: DiffAdded fg on the tab's bg
 		local modified = ""
