@@ -22,14 +22,39 @@ vim.api.nvim_create_user_command("JustSelectTaskToRun", function()
 		return
 	end
 
-	vim.ui.select(tasks, {
+	local actions = require("selfmade.just-runner.actions")
+	local icons   = require("selfmade.just-runner.icons")
+
+	-- Build items with icon + label for the picker
+	local items = {}
+	for _, task in ipairs(tasks) do
+		local icon, status = icons.task_icon(task)
+		local hl = icons.icon_hl(status)
+		table.insert(items, {
+			text = icon .. "  " .. task,
+			value = task,
+			icon = icon,
+			icon_hl = hl,
+			status = status,
+		})
+	end
+
+	vim.ui.select(items, {
 		prompt = "Select task to execute:",
-		format_item = function(item)
-			return item
+		format_item = function(item, supports_chunks)
+      -- NOTE: supports_chunks is needed for icons highlighting
+			if supports_chunks then
+				return {
+					{ item.icon, item.icon_hl },
+					{ "  " },
+					{ item.value },
+				}
+			end
+			return item.text
 		end,
 	}, function(choice)
 		if choice then
-			require("selfmade.just-runner.actions").run_task(choice, vim.fn.getcwd())
+			actions.run_task(choice.value, vim.fn.getcwd())
 		end
 	end)
 end, {
