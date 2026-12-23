@@ -2,6 +2,7 @@ return
   {
     "stevearc/oil.nvim",
     version = "*",
+    enabled = false,
     -- Optional dependencies
     dependencies = { "nvim-tree/nvim-web-devicons" },
     config = function()
