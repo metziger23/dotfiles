@@ -34,7 +34,7 @@ return
           ["<M-t>"] = { "actions.select", opts = { tab = true }, desc = "Open the entry in new tab" },
           ["<M-p>"] = "actions.preview",
           ["<C-c>"] = "actions.close",
-          ["+"] = "actions.refresh",
+          -- ["+"] = "actions.refresh",
           ["-"] = "actions.parent",
           ["_"] = "actions.open_cwd",
           ["`"] = "actions.cd",
