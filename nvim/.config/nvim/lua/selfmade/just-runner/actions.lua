@@ -132,21 +132,31 @@ local function execute_task(cmd, working_dir)
 end
 
 function M.run_task(cmd, working_dir)
+	-- Stop and clean up any existing task with the same cmd + working_dir
+	-- before starting the new one, so we never have two copies running at once.
+	local existing_idx = find_existing_task_idx(cmd, working_dir)
+	if existing_idx then
+		local existing = state.existing_tasks[existing_idx]
+		if existing.job_id then
+			pcall(vim.fn.jobstop, existing.job_id)
+			existing.job_id = nil
+		end
+		if existing.buf_id then
+			require("snacks").bufdelete.delete({ buf = existing.buf_id, force = true, wipe = true })
+			existing.buf_id = nil
+		end
+	end
+
 	local task_buf_id, job_id = execute_task(cmd, working_dir)
 
 	set_buffer_options(task_buf_id)
 
 	push_current_task_to_db(cmd, working_dir)
 
-	state.cur_task_idx = find_existing_task_idx(cmd, working_dir)
+	state.cur_task_idx = existing_idx
 
 	if state.cur_task_idx then
 		local existing = state.existing_tasks[state.cur_task_idx]
-		if existing.job_id then
-			pcall(vim.fn.jobstop, existing.job_id)
-		end
-		local buf_id = existing.buf_id
-		require("snacks").bufdelete.delete({ buf = buf_id, force = true, wipe = true })
 		existing.buf_id = task_buf_id
 		existing.job_id = job_id
 	else
