@@ -1,6 +1,6 @@
 return {
 	"https://github.com/barrettruth/canola.nvim.git",
-  enabled = true,
+	branch = "canola",
 	-- version = "*",
 	-- Optional dependencies
 	dependencies = { "nvim-tree/nvim-web-devicons" },
@@ -61,6 +61,8 @@ return {
 				["g."] = "actions.toggle_hidden",
 				-- ["g\\"] = "actions.toggle_trash",
 			},
+			-- Allow recursive deletion of non-empty directories
+			delete = { recursive = true },
 			-- Set to false to disable all of the above keymaps
 			use_default_keymaps = false,
 		}
