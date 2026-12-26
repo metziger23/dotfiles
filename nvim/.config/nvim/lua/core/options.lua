@@ -74,3 +74,5 @@ vim.opt.winborder = "rounded"
 
 vim.opt.grepprg = "rg --vimgrep"
 vim.opt.grepformat = "%f:%l:%c:%m"
+
+vim.o.tabclose = 'uselast'
