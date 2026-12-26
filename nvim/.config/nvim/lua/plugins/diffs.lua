@@ -1,5 +1,5 @@
 return {
-	"https://forge.barrettruth.com/barrettruth/diffs.nvim",
+	"https://github.com/barrettruth/diffs.nvim.git",
 	dependencies = {
 		"https://github.com/phanen/blame_hl.nvim",
 	},

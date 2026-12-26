@@ -1,5 +1,5 @@
 return {
-	"https://forge.barrettruth.com/barrettruth/canola.nvim",
+	"https://github.com/barrettruth/canola.nvim.git",
   enabled = true,
 	-- version = "*",
 	-- Optional dependencies
