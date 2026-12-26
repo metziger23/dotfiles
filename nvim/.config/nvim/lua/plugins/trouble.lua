@@ -4,7 +4,7 @@ return {
 	opts = { use_diagnostic_signs = true },
 	specs = {
 		"metziger23/snacks.nvim",
-		branch = "fix-snacks-picker-insert",
+		branch = "main",
 		opts = function(_, opts)
 			return vim.tbl_deep_extend("force", opts or {}, {
 				picker = {

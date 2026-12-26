@@ -24,7 +24,7 @@ return {
 		{ "antosha417/nvim-lsp-file-operations", config = true },
 		"mason.nvim",
 		"williamboman/mason-lspconfig.nvim",
-		{ "metziger23/snacks.nvim", branch = "fix-snacks-picker-insert" },
+		{ "metziger23/snacks.nvim", branch = "main" },
 	},
 	config = function()
 		vim.lsp.start = (function()

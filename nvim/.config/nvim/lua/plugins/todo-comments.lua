@@ -3,7 +3,7 @@ return {
 	cmd = { "TodoTrouble", "TodoFzfLua" },
 	event = { "BufReadPre", "BufNewFile" },
 	dependencies = { "nvim-lua/plenary.nvim",
-    { "metziger23/snacks.nvim", branch = "fix-snacks-picker-insert" } },
+    { "metziger23/snacks.nvim", branch = "main" } },
 	opts = {},
 	keys = {
 		{

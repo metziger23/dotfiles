@@ -68,7 +68,7 @@ local arrow_keymaps_for_pinning = {
 
 return {
 	"metziger23/snacks.nvim",
-	branch = "fix-snacks-picker-insert",
+	branch = "main",
 	opts = {
 		picker = {
 			-- NOTE: to be able to reuse window opened from oil

@@ -1,6 +1,6 @@
 return {
 	"metziger23/snacks.nvim",
-	branch = "fix-snacks-picker-insert",
+	branch = "main",
 	opts = {
 		bufdelete = {},
 	},

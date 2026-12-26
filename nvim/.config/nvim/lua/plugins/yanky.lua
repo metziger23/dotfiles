@@ -3,7 +3,7 @@ return {
 	enabled = false,
 	dependencies = {
 		{ "kkharji/sqlite.lua" },
-		{ { "metziger23/snacks.nvim", branch = "fix-snacks-picker-insert" } },
+		{ { "metziger23/snacks.nvim", branch = "main" } },
 	},
 	keys = {
 		{
