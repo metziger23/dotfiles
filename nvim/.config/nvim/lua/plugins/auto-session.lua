@@ -1,3 +1,4 @@
+local bypass_list = { "just-runner", "kitty-scrollback" }
 return {
 	"rmagatti/auto-session",
 	cond = vim.env.KITTY_SCROLLBACK_NVIM ~= "true",
@@ -7,8 +8,8 @@ return {
 	---@module "auto-session"
 	---@type AutoSession.Config
 	opts = {
-		bypass_save_filetypes = { "just-runner", "kitty-scrollback" },
-		close_filetypes_on_save = { "just-runner", "kitty-scrollback" },
+		bypass_save_filetypes = bypass_list,
+		close_filetypes_on_save = bypass_list,
 		auto_restore = false,
 		single_session_mode = true, -- Enable single session mode to keep all work in one session regardless of cwd changes. When enabled, prevents creation of separate sessions for different directories and maintains one unified session. Does not work with cwd_change_handling
 
