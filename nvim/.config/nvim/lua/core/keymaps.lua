@@ -70,17 +70,24 @@ vim.keymap.set("t", "<C-S-Home>", [[<C-\><C-N><Cmd>tabmove -1<CR>]], { silent = 
 vim.keymap.set("t", "<C-S-End>", [[<C-\><C-N><Cmd>tabmove +1<CR>]], { silent = true, desc = "Move current tab right" })
 
 for tab_number = 1, 9 do
-	local lhs = "<C-S-" .. tab_number .. ">"
+	local str = nil
+	if tab_number == 9 then
+		str = "("
+	else
+		str = tostring(tab_number)
+	end
+
+	local lhs = "<C-S-" .. str .. ">"
 	local rhs = "<Cmd>tabnext " .. tab_number .. "<CR>"
 
 	vim.keymap.set(tab_modes, lhs, rhs, {
 		silent = true,
-		desc = "Go to tab " .. tab_number,
+		desc = "Go to tab " .. str,
 	})
 
 	vim.keymap.set("t", lhs, [[<C-\><C-N>]] .. rhs, {
 		silent = true,
-		desc = "Go to tab " .. tab_number,
+		desc = "Go to tab " .. str,
 	})
 end
 
