@@ -91,6 +91,16 @@ for tab_number = 1, 9 do
 	})
 end
 
+vim.keymap.set(tab_modes, "<C-S-)>", "<Cmd>tabonly!<CR>", {
+	silent = true,
+	desc = "Close other tabs",
+})
+
+vim.keymap.set("t", "<C-S-)>", "<C-\\><C-N><Cmd>tabonly!<CR>", {
+	silent = true,
+	desc = "Close other tabs",
+})
+
 -- Window resizing (replaces smart-splits.nvim)
 -- <C-w>< and <C-w>> are relative to the current window, so we need
 -- to pick the right command based on which side the current window is on.
