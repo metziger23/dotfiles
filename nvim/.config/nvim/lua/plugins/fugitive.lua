@@ -15,6 +15,84 @@ return {
 		vim.keymap.set("n", "g<BS>z", "<cmd>Gstashes<CR>", { desc = "Git show stashes in quickfix" })
 		-- ... other keymaps
 
+		-- Filetype icons in the fugitive status buffer.
+		--
+		-- Inline |extmarks| (virt_text) are placed on file lines so an icon
+		-- appears between the status letter and the path:
+		--
+		--   M  lua/foo.lua
+		--   ?  init.vim
+		--
+		-- Nothing happens unless nvim-web-devicons is installed.
+		local has_devicons, devicons = pcall(require, "nvim-web-devicons")
+		if has_devicons then
+			local ns = vim.api.nvim_create_namespace("fugitive_devicons")
+
+			-- Status lines in the fugitive status buffer start with an
+			-- uppercase letter or "?" followed by a path.  This avoids
+			-- commit-log lines (lowercase hex) and section headings.
+			local status_pat = "^([%u?])%s+(%S.*)$"
+
+			-- Set inline extmarks on all file lines in the buffer.
+			local function apply_devicons(buf)
+				vim.api.nvim_buf_clear_namespace(buf, ns, 0, -1)
+				local lines = vim.api.nvim_buf_get_lines(buf, 0, -1, false)
+				for i, line in ipairs(lines) do
+					-- Skip section headings ("Foo (N)" / "Foo (N+)").
+					if line:match(" %(%d+%+?%)$") then
+						goto continue
+					end
+
+					local _, path = line:match(status_pat)
+					if not path then
+						goto continue
+					end
+
+					-- For renames/copies ("R old -> new") use the destination.
+					path = path:match(" -> (.+)$") or path
+					local base = vim.fn.fnamemodify(path, ":t")
+					local icon, hl = devicons.get_icon(base, nil, { default = true })
+					if icon then
+						vim.api.nvim_buf_set_extmark(buf, ns, i - 1, 2, {
+							virt_text = { { icon, hl }, { " ", nil } },
+							virt_text_pos = "inline",
+						})
+					end
+
+					::continue::
+				end
+			end
+
+			-- Re-apply icons whenever the status buffer is (re)loaded.
+			-- fugitive fires User FugitiveIndex after populating the buffer.
+			vim.api.nvim_create_autocmd("User", {
+				pattern = "FugitiveIndex",
+				callback = function()
+					local buf = vim.api.nvim_get_current_buf()
+					if vim.b[buf].fugitive_type == "index" then
+						apply_devicons(buf)
+					end
+				end,
+			})
+
+			-- Also re-apply on text changes (toggling inline diffs, etc.).
+			vim.api.nvim_create_autocmd("FileType", {
+				pattern = "fugitive",
+				callback = function()
+					local buf = vim.api.nvim_get_current_buf()
+					if vim.b[buf].fugitive_type == "index" then
+						apply_devicons(buf)
+					end
+					vim.api.nvim_create_autocmd({ "TextChanged", "TextChangedI" }, {
+						buffer = buf,
+						callback = function()
+							apply_devicons(buf)
+						end,
+					})
+				end,
+			})
+		end
+
 		vim.api.nvim_create_autocmd("FileType", {
 			pattern = "fugitive",
 			callback = function()
