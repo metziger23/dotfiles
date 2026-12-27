@@ -79,6 +79,30 @@ return {
 		end
 	end,
 	config = function()
+		-- Mirror oil.nvim's default highlight links so dirs/files/links are
+		-- visually distinct. Canola's defaults rely on terminal_color_N which
+		-- only works when g:terminal_color_N is set; without it dirs render the
+		-- same as plain files.
+		local links = {
+			CanolaEmpty = "Comment",
+			CanolaHidden = "Comment",
+			CanolaDir = "Directory",
+			CanolaDirHidden = "CanolaHidden",
+			CanolaDirIcon = "CanolaDir",
+			CanolaSocket = "Keyword",
+			CanolaSocketHidden = "CanolaHidden",
+			CanolaLinkTarget = "Comment",
+			CanolaOrphanLinkTarget = "DiagnosticError",
+			CanolaLinkTargetHidden = "CanolaHidden",
+			CanolaOrphanLinkTargetHidden = "CanolaOrphanLinkTarget",
+			CanolaFileHidden = "CanolaHidden",
+			CanolaExecutable = "Special",
+			CanolaExecutableHidden = "CanolaHidden",
+		}
+		for group, link in pairs(links) do
+			vim.api.nvim_set_hl(0, group, { link = link })
+		end
+
 		vim.keymap.set("n", "-", "<CMD>Canola<CR>", { desc = "Open parent directory" })
 		vim.keymap.set("n", "_", function()
 			require("canola").open(vim.fn.getcwd())
