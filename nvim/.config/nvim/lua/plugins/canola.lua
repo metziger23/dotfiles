@@ -70,7 +70,7 @@ return {
 		-- winbar helper: canola.get_current_dir() needs the bufnr from statusline_winid
 		function _G.get_canola_winbar()
 			local bufnr = vim.api.nvim_win_get_buf(vim.g.statusline_winid)
-			local dir = require("canola").get_current_dir(bufnr)
+			local dir = vim.fn.fnamemodify(require("canola").get_current_dir(bufnr), ":~")
 			if dir then
 				return dir
 			else
