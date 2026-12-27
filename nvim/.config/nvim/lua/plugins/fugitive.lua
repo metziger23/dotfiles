@@ -1,8 +1,35 @@
+local function stash_keep(staged)
+	return function(opts)
+		local args = { "stash", "push" }
+
+		if staged then
+			table.insert(args, "--staged")
+		end
+
+		if opts.args ~= "" then
+			table.insert(args, "-m")
+			table.insert(args, vim.fn.shellescape(opts.args))
+		end
+
+		vim.cmd("Git " .. table.concat(args, " "))
+		vim.cmd("Git stash apply --index")
+	end
+end
+
 return {
 
 	"tpope/vim-fugitive",
 	-- enabled = false,
 	config = function()
+		vim.api.nvim_create_user_command("GStashKeepAll", stash_keep(false), {
+			nargs = "*",
+			desc = "Stash all tracked changes, retain the stash, and restore changes",
+		})
+
+		vim.api.nvim_create_user_command("GStashKeepStaged", stash_keep(true), {
+			nargs = "*",
+			desc = "Stash staged changes, retain the stash, and restore changes",
+		})
 		vim.api.nvim_create_user_command("Gstashes", "Gclog -g stash", { desc = "Git show stashes in quickfix" })
 		vim.api.nvim_create_user_command(
 			"GsubmodulesUpdate",
