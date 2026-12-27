@@ -28,7 +28,7 @@ return {
 						-- crust = "#000000",
 					},
 				},
-				transparent_background = true,
+				transparent_background = false,
 			})
 			vim.cmd.colorscheme("catppuccin-nvim")
 		end,
