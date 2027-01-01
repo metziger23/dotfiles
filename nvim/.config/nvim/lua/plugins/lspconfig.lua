@@ -74,6 +74,13 @@ return {
 				local opts = { buffer = ev.buf, silent = true }
 				local picker = require("snacks").picker
 
+				-- Skip LSP keymaps on yap session/scratch buffers; yap sets its own
+				-- <C-s> (send) and detaches foreign LSP clients, but the mapping
+				-- installed here outlives the detach and clobbers yap's send.
+				if vim.b[ev.buf].yap or vim.b[ev.buf].yap_scratch_notes then
+					return
+				end
+
 				opts.desc = "Signature Help"
 				keymap.set({ "n", "i", "s" }, "<c-s>", function()
 					-- NOTE: for some reason the border gets rouned only when this
